@@ -1,5 +1,5 @@
 // Keeps the program files on the device so that it opens without a connection. Records and drawings are kept by the program itself.
-const C='platform-6508642093',F=['./','app.js?v=68a69bb72d','karot.js','giris.jpg']
+const C='platform-b16f83ae3a',F=['./','app.js?v=adcec77324','karot.js','giris.jpg']
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('platform-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())))
 let slow=0
